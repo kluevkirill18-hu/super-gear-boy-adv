@@ -1,3 +1,24 @@
+# SUPER GEAR BOY ADV EDITION
+
+**An independent Cardputer ADV-focused fork of [Bruce](https://github.com/BruceDevices/firmware).**
+
+A Russian-first, black-and-green retro firmware project for creative, consent-based wireless experiments, local network diagnostics, IR tools and device utilities. The original Bruce project remains the upstream foundation; its license and third-party notices are preserved.
+
+Current development branch: `sgb-dev`  
+Primary target: **M5Stack Cardputer ADV** (`m5stack-cardputer`)
+
+> This is an early development fork. Builds and hardware behavior are not yet verified. Do not flash development images over a working device unless you are prepared to recover it.
+
+## Project direction
+
+- Russian-first interface and help text.
+- Black background, green monochrome accents and retro boot identity.
+- Wi-Fi and BLE discovery/diagnostics for networks and devices you own or have permission to test.
+- A “mystery message” mode using the project's own access point and companion receiver.
+- IR learning/replay, file tools and practical Cardputer utilities.
+
+---
+
 ![Bruce Main Menu](./media/pictures/bruce_banner.jpg)
 
 # :shark: Bruce
