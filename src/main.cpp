@@ -187,6 +187,12 @@ void begin_storage() {
     RAM_LOG("after LittleFS");
     bool checkFS = setupSdCard();
     bruceConfig.fromFile(checkFS);
+    // Super Gear Boy palette is enforced at runtime so an existing bruce.conf
+    // cannot silently restore the upstream colors. Do not write these values
+    // back to the user's configuration file.
+    uint16_t sgbSecondary = 0x03E0;
+    uint16_t sgbBackground = 0x0000;
+    bruceConfig._setUiColor(0x07E0, &sgbSecondary, &sgbBackground);
     bruceConfigPins.fromFile(checkFS);
 }
 
