@@ -271,16 +271,14 @@ void begin_tft() {
  **  Draw boot screen
  *********************************************************************/
 void boot_screen() {
+    tft.fillScreen(bruceConfig.bgColor);
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
     tft.setTextSize(FM);
-    tft.drawPixel(0, 0, bruceConfig.bgColor);
-    tft.drawCentreString("Bruce", tftWidth / 2, 10, 1);
+    tft.drawCentreString("SUPER GEAR BOY", tftWidth / 2, 8, 1);
+    tft.drawFastHLine(tftWidth / 4, 29, tftWidth / 2, bruceConfig.priColor);
     tft.setTextSize(FP);
-    tft.drawCentreString(BRUCE_VERSION, tftWidth / 2, 25, 1);
-    tft.setTextSize(FM);
-    tft.drawCentreString(
-        "PREDATORY FIRMWARE", tftWidth / 2, tftHeight + 2, 1
-    ); // will draw outside the screen on non touch devices
+    tft.drawCentreString("ADV EDITION", tftWidth / 2, 36, 1);
+    tft.drawCentreString("SIGNAL PLAYGROUND", tftWidth / 2, tftHeight - 14, 1);
 }
 
 /*********************************************************************
@@ -336,31 +334,31 @@ void boot_screen_anim() {
             drawn = true;
         }
 #if !defined(LITE_VERSION)
-        if (!boot_img && (millis() - i > 2200) && (millis() - i) < 2700)
-            tft.drawRect(2 * tftWidth / 3, tftHeight / 2, 2, 2, bruceConfig.priColor);
-        if (!boot_img && (millis() - i > 2700) && (millis() - i) < 2900)
+        const unsigned long elapsed = millis() - i;
+        if (!boot_img && elapsed > 2200 && elapsed < 2450) {
+            tft.drawFastHLine(8, tftHeight / 2, tftWidth - 16, bruceConfig.priColor);
+            tft.drawFastHLine(18, tftHeight / 2 + 4, tftWidth - 36, bruceConfig.priColor);
+        }
+        if (!boot_img && elapsed > 2450 && elapsed < 2850) {
             tft.fillRect(0, 45, tftWidth, tftHeight - 45, bruceConfig.bgColor);
-        if (!boot_img && (millis() - i > 2900) && (millis() - i) < 3400)
-            tft.drawXBitmap(
-                2 * tftWidth / 3 - 30,
-                5 + tftHeight / 2,
-                bruce_small_bits,
-                bruce_small_width,
-                bruce_small_height,
-                bruceConfig.bgColor,
-                bruceConfig.priColor
-            );
-        if (!boot_img && (millis() - i > 3400) && (millis() - i) < 3600) tft.fillScreen(bruceConfig.bgColor);
-        if (!boot_img && (millis() - i > 3600))
-            tft.drawXBitmap(
-                (tftWidth - 238) / 2,
-                (tftHeight - 133) / 2,
-                bits,
-                bits_width,
-                bits_height,
-                bruceConfig.bgColor,
-                bruceConfig.priColor
-            );
+            tft.drawRect(6, 48, tftWidth - 12, tftHeight - 58, bruceConfig.priColor);
+            tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
+            tft.setTextSize(FM);
+            tft.drawCentreString("SGB // ADV", tftWidth / 2, tftHeight / 2 - 8, 1);
+        }
+        if (!boot_img && elapsed > 2850 && elapsed < 3100) {
+            tft.fillRect(0, 45, tftWidth, tftHeight - 45, bruceConfig.bgColor);
+            tft.drawFastHLine(0, tftHeight / 2, tftWidth, bruceConfig.priColor);
+        }
+        if (!boot_img && elapsed >= 3100) {
+            tft.fillRect(0, 45, tftWidth, tftHeight - 45, bruceConfig.bgColor);
+            tft.drawRect(4, 48, tftWidth - 8, tftHeight - 56, bruceConfig.priColor);
+            tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
+            tft.setTextSize(FM);
+            tft.drawCentreString("SUPER GEAR BOY", tftWidth / 2, tftHeight / 2 - 10, 1);
+            tft.setTextSize(FP);
+            tft.drawCentreString("ADV EDITION", tftWidth / 2, tftHeight / 2 + 12, 1);
+        }
 #endif
         if (check(AnyKeyPress)) // If any key or M5 key is pressed, it'll jump the boot screen
         {
