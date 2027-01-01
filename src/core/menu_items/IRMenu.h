@@ -5,7 +5,7 @@
 
 class IRMenu : public MenuItemInterface {
 public:
-    IRMenu() : MenuItemInterface("IR") {}
+    IRMenu() : MenuItemInterface("Инфракрасный порт") {}
 
     void optionsMenu(void);
     void drawIcon(float scale);
