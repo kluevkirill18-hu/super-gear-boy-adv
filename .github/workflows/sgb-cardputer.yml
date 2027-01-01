@@ -17,6 +17,11 @@ on:
 permissions:
   contents: read
 
+# A push cancels an older queued build so only the newest firmware is compiled.
+concurrency:
+  group: sgb-cardputer-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-cardputer:
     name: Build Cardputer firmware
